@@ -1,6 +1,6 @@
 # 繁體中文（台灣）翻譯 — Sculpt
 # 訊息使用 MiniMessage 格式
-languageVersion: 5
+languageVersion: 6
 
 general:
   prefix: "<#478FC6>[Sculpt]</#478FC6>"
@@ -376,8 +376,8 @@ editor:
     common: "<!italic><dark_gray>Shift+滾輪 大小 · Q 取消 · Shift+右鍵 設定"
     sculpt:
       name: "雕刻"
-      left: "<!italic><gray>左鍵：移除格子"
-      right: "<!italic><gray>右鍵：在前方放置格子"
+      left: "<!italic><gray>左鍵：挖除 · 右鍵：放置"
+      right: "<!italic><gray>Shift+滾輪：單格、長方體、圓弧或弧面"
     brush:
       name: "筆刷"
       left: "<!italic><gray>左鍵：挖除球體或立方體"
@@ -411,6 +411,9 @@ editor:
       left: "<!italic><gray>左鍵：材質面板"
       right: "<!italic><gray>右鍵：編輯器設定"
   status:
+    draw: "<gray>{0}"
+    draw_box: "<gray>{0} · <white>{1}×{2}×{3}</white> · 深度 <white>{4}"
+    draw_arc: "<gray>{0} · 半徑 <white>{1}</white> · 厚度 <white>{2}"
     brush: "<gray>半徑 <white>{0}</white> {1}"
     smooth: "<gray>半徑 <white>{0}</white> {1} · <white>{2}</white> 次"
     selection: "<gray>選取 <white>{0}×{1}×{2}"
@@ -419,6 +422,11 @@ editor:
     shape: "<gray>{0} · <white>{1}</white> 點 · 厚度 <white>{2}"
     surface: "<gray>{0} · <white>{1}</white> 條線 · <white>{2}</white> 點 · 厚度 <white>{3}"
     no_blueprint: "<gray>尚未選擇藍圖"
+  draw_form:
+    cell: "單格"
+    box: "長方體"
+    arc: "圓弧"
+    arc_surface: "弧面"
   brush_shape:
     sphere: "球體"
     cube: "立方體"
@@ -469,6 +477,24 @@ editor:
     hollow: "空心球體或圓柱"
     carve: "挖除而不是堆加"
     clear: "清除整個形狀"
+  draw:
+    form: "<#5FBA6B>繪製：<white>{0}"
+    no_permission: "<#CE5F4E>你一次只能編輯一格。"
+    dropped: "<#E8C96D>已取消繪製，沒有任何變更。"
+    same_point: "<#CE5F4E>另一端請選擇不同的格子。"
+    box:
+      step2: "<#E8C96D>已設定第一個角落，點擊對角完成。Shift+滾輪：深度。"
+    arc:
+      step2: "<#E8C96D>已設定起點，點擊圓弧的終點。"
+      step3: "<#E8C96D>移動視線調整弧度，點擊完成。Shift+滾輪：厚度。"
+    arc_surface:
+      step2: "<#E8C96D>已設定起點，點擊圓弧的終點。"
+      step3: "<#E8C96D>移動視線調整弧度，再點擊確定。"
+      step4: "<#E8C96D>移動視線調整弧面長度，點擊完成。"
+    title: "雕刻"
+    body: "左鍵挖除，右鍵放置。長方體點兩下；圓弧點三下（兩端、弧高）；弧面點四下（圓弧、長度）。全程使用同一顆按鍵，按另一顆按鍵會取消。"
+    form_label: "繪製形式"
+    thickness: "長方體深度或圓弧厚度（格）"
   brush:
     title: "筆刷"
     radius: "半徑（格）"
@@ -533,7 +559,7 @@ editor:
     title: "編輯器操作"
     line1: "<white>滾輪</white>或<white>數字鍵 1–9</white>：選擇工具。編輯時快捷列會顯示工具。"
     line2: "<white>左鍵</white>：工具的主要動作。<white>右鍵</white>：次要動作。"
-    line3: "<white>Shift + 滾輪</white>：筆刷半徑、形狀厚度、選取大小或旋轉。"
+    line3: "<white>Shift + 滾輪</white>：雕刻工具的繪製形式、筆刷半徑、形狀厚度、選取大小或旋轉。"
     line4: "<white>F</white>：切換解析度。<white>Shift + F</white>：離開編輯器。"
     line5: "<white>Q</white>：取消工具目前的動作。<white>連按兩次 Q</white>：清除整個形狀。<white>Shift + Q</white>：復原。"
     line6: "<white>滑鼠中鍵</white>：使用游標下的材質。"

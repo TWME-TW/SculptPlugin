@@ -28,7 +28,7 @@ The same keys work for every tool:
 | Scroll or `1`–`9` | Choose a tool. |
 | Left-click | The tool's main action. |
 | Right-click | The tool's second action or confirmation. |
-| `Shift` + scroll | Adjust the tool: brush radius, shape thickness, or rotation. |
+| `Shift` + scroll | Adjust the tool: what Sculpt draws, brush radius, shape thickness, or rotation. |
 | `Shift` + right-click | Open the tool's settings. |
 | `F` | Cycle through your permitted resolutions. |
 | `Shift` + `F` | Leave the editor. |
@@ -45,7 +45,7 @@ You can target cells behind holes in a sculpture. At `1×1×1`, whole blocks are
 
 | Slot | Tool | Left-click | Right-click |
 | --- | --- | --- | --- |
-| 1 | Sculpt | Remove the targeted cell. | Place a cell in front of the targeted face. |
+| 1 | Sculpt | Remove the targeted cell, or draw a box, arc, or arc surface to remove. | Place a cell in front of the targeted face, or draw a box, arc, or arc surface to add. |
 | 2 | Brush | Carve a sphere or cube of cells. | Add material in a sphere or cube. |
 | 3 | Smooth | Round off spikes and corners and fill pits. | Same as left-click. |
 | 4 | Paint | Pick the targeted material. | Repaint cells without changing the shape. |
@@ -54,6 +54,19 @@ You can target cells behind holes in a sculpture. At `1×1×1`, whole blocks are
 | 7 | Shape | Add a control point, or grab and drag an existing one. `Shift` + left-click starts the next surface line, on a block or in the air. | Build the previewed shape. |
 | 8 | Blueprint | Choose a blueprint. | Preview the paste; right-click the same spot again to paste. |
 | 9 | Settings | Open the material palette. | Open the editor settings. |
+
+**Drawing with the Sculpt tool.** Left-click always removes and right-click always places. `Shift` + scroll (or `Shift` + right-click) chooses what the clicks draw:
+
+| Form | Clicks with the same button | Result |
+| --- | --- | --- |
+| Single cell | 1 | One cell per click. This is the default. |
+| Box | 2: both corners | A solid box. `Shift` + scroll after the first corner sets its depth: out of the clicked face when placing, into it when removing. |
+| Arc | 3: start, end, height | A circular arc. Move your view to bend it; close to a semicircle it snaps to an exact one. |
+| Arc surface | 4: start, end, height, length | The arc swept sideways, such as a vault or a curved wall. |
+
+The drawing is previewed until the last click, and nothing changes before that. Points can also be set in the air, on a plane through the points already drawn: look horizontally for an upright arc and downwards for a flat one. `Shift` + scroll sets the thickness of arcs while drawing. `Q` takes back the last point, and the other mouse button cancels the drawing. Holding a button counts as one click.
+
+Everything except the single cell needs the `sculpt.editor.draw` permission.
 
 **Materials.** The editor keeps a palette of nine materials. Middle-click a block or cell to use its material, choose one in the palette (Settings tool, left-click), or pick one with the Paint tool. The material is shown in the action bar.
 
@@ -214,6 +227,7 @@ Permissions default conservatively. Grant only the nodes appropriate for each gr
 | Enter the editor (default: everyone) | `sculpt.command.edit` |
 | Undo and redo your own edits (default: everyone) | `sculpt.command.undo` |
 | Editor tools | `sculpt.editor.<sculpt\|brush\|smooth\|paint\|select\|transform\|shape\|blueprint>`; Sculpt and Paint default to everyone, the others to operators. The Settings tool needs no permission. |
+| Draw boxes, arcs, and arc surfaces with the Sculpt tool (default: operators) | `sculpt.editor.draw` |
 | Resolutions | `sculpt.command.resolution.<1\|2\|4\|8\|16>` |
 | Fill modes | `sculpt.command.fill.<barrier\|shulker\|null>` |
 | Display modes | `sculpt.command.display.<head\|textdisplay\|auto>` |
@@ -229,7 +243,7 @@ Permissions default conservatively. Grant only the nodes appropriate for each gr
 
 The main configuration file is `plugins/Sculpt/config.yml`.
 
-The current configuration schema is `configVersion: 6`, and bundled language files use `languageVersion: 5`. These values are migration markers and should not be edited manually.
+The current configuration schema is `configVersion: 6`, and bundled language files use `languageVersion: 6`. These values are migration markers and should not be edited manually.
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
@@ -302,6 +316,7 @@ The built plugin is written to `target/Sculpt-*.jar`.
 integration/mineflayer/run-e2e.sh                 # WorldEdit/FAWE paste detection
 integration/mineflayer/run-folia-blueprint-e2e.sh # Folia region ownership
 integration/mineflayer/run-gizmo-e2e.sh           # transform gizmo picking and dragging
+integration/mineflayer/run-draw-e2e.sh            # boxes, arcs, and arc surfaces with real clicks
 integration/mineflayer/run-shape-e2e.sh           # one-line surfaces and Shift + left-click in the air
 ```
 

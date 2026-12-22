@@ -77,6 +77,7 @@ class SculptPermissionManifestTest {
             SculptPermissions.BYPASS_REGION_PROTECTION));
         expected.addAll(SculptPermissions.BLUEPRINT_PERMISSIONS);
         expected.addAll(SculptPermissions.EDITOR_TOOLS);
+        expected.add(SculptPermissions.EDITOR_DRAW);
         assertEquals(expected, permissions().keySet());
     }
 
@@ -123,7 +124,9 @@ class SculptPermissionManifestTest {
             SculptPermissions.ADMIN_RELOAD,
             SculptPermissions.ADMIN_STATUS
         ), children(permissions, SculptPermissions.ADMIN_ALL));
-        assertEquals(Set.copyOf(SculptPermissions.EDITOR_TOOLS),
+        final Set<String> editor = new java.util.HashSet<>(SculptPermissions.EDITOR_TOOLS);
+        editor.add(SculptPermissions.EDITOR_DRAW);
+        assertEquals(editor,
             children(permissions, SculptPermissions.EDITOR_ALL));
     }
 
@@ -135,7 +138,7 @@ class SculptPermissionManifestTest {
         assertEquals(Boolean.TRUE, permissions.get(SculptPermissions.UNDO).get("default"));
         assertEquals(Boolean.TRUE, permissions.get(SculptPermissions.EDITOR_SCULPT).get("default"));
         assertEquals(Boolean.TRUE, permissions.get(SculptPermissions.EDITOR_PAINT).get("default"));
-        for (String tool : List.of(SculptPermissions.EDITOR_BRUSH, SculptPermissions.EDITOR_SMOOTH,
+        for (String tool : List.of(SculptPermissions.EDITOR_DRAW, SculptPermissions.EDITOR_BRUSH, SculptPermissions.EDITOR_SMOOTH,
                 SculptPermissions.EDITOR_SELECT, SculptPermissions.EDITOR_TRANSFORM,
                 SculptPermissions.EDITOR_SHAPE, SculptPermissions.EDITOR_BLUEPRINT)) {
             assertEquals("op", permissions.get(tool).get("default"), tool);

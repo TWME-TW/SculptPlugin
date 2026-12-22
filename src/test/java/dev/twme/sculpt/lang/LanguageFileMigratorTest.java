@@ -174,7 +174,7 @@ class LanguageFileMigratorTest {
             LanguageFileMigrator.migrateAndMerge(current, defaults);
 
         assertTrue(result.migrated());
-        assertEquals(5, current.getInt("languageVersion"));
+        assertEquals(LanguageFileMigrator.CURRENT_VERSION, current.getInt("languageVersion"));
         assertEquals("editor usage", current.getString("command.sculpt.usage"));
         assertNull(current.getString("command.sculpt.help.mode"));
         assertEquals("editor help", current.getString("command.sculpt.help.edit"));
@@ -245,6 +245,21 @@ class LanguageFileMigratorTest {
             assertEquals(List.of("en_us.yml"),
                 files.map(path -> path.getFileName().toString()).sorted().toList());
         }
+    }
+
+    @Test
+    void versionSixRewritesTheSculptToolControls() {
+        YamlConfiguration current = new YamlConfiguration();
+        current.set("languageVersion", 5);
+        current.set("editor.tool.sculpt.left", "old left");
+        current.set("editor.tool.sculpt.name", "custom name");
+        YamlConfiguration defaults = defaults();
+        defaults.set("editor.tool.sculpt.left", "new left");
+        defaults.set("editor.tool.sculpt.name", "default name");
+
+        assertTrue(LanguageFileMigrator.migrateAndMerge(current, defaults).migrated());
+        assertEquals("new left", current.getString("editor.tool.sculpt.left"));
+        assertEquals("custom name", current.getString("editor.tool.sculpt.name"));
     }
 
     private static YamlConfiguration defaults() {

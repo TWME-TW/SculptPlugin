@@ -1,6 +1,6 @@
 # English (US) translations for Sculpt
 # Messages use MiniMessage format — see https://docs.advntr.dev/minimessage/format.html
-languageVersion: 5
+languageVersion: 6
 
 general:
   prefix: "<#478FC6>[Sculpt]</#478FC6>"
@@ -376,8 +376,8 @@ editor:
     common: "<!italic><dark_gray>Shift+scroll size · Q cancel · Shift+right-click settings"
     sculpt:
       name: "Sculpt"
-      left: "<!italic><gray>Left-click: remove the cell"
-      right: "<!italic><gray>Right-click: place a cell in front"
+      left: "<!italic><gray>Left-click: remove · Right-click: place"
+      right: "<!italic><gray>Shift+scroll: single cell, box, arc, or arc surface"
     brush:
       name: "Brush"
       left: "<!italic><gray>Left-click: carve a sphere or cube"
@@ -411,6 +411,9 @@ editor:
       left: "<!italic><gray>Left-click: material palette"
       right: "<!italic><gray>Right-click: editor settings"
   status:
+    draw: "<gray>{0}"
+    draw_box: "<gray>{0} · <white>{1}×{2}×{3}</white> · depth <white>{4}"
+    draw_arc: "<gray>{0} · radius <white>{1}</white> · thickness <white>{2}"
     brush: "<gray>radius <white>{0}</white> {1}"
     smooth: "<gray>radius <white>{0}</white> {1} · <white>{2}</white> passes"
     selection: "<gray>selection <white>{0}×{1}×{2}"
@@ -419,6 +422,11 @@ editor:
     shape: "<gray>{0} · <white>{1}</white> points · thickness <white>{2}"
     surface: "<gray>{0} · <white>{1}</white> lines · <white>{2}</white> points · thickness <white>{3}"
     no_blueprint: "<gray>no blueprint chosen"
+  draw_form:
+    cell: "single cell"
+    box: "box"
+    arc: "arc"
+    arc_surface: "arc surface"
   brush_shape:
     sphere: "sphere"
     cube: "cube"
@@ -469,6 +477,24 @@ editor:
     hollow: "Hollow sphere or cylinder"
     carve: "Carve instead of add"
     clear: "Clear the whole shape"
+  draw:
+    form: "<#5FBA6B>Drawing: <white>{0}"
+    no_permission: "<#CE5F4E>You can only edit one cell at a time."
+    dropped: "<#E8C96D>Drawing cancelled; nothing was changed."
+    same_point: "<#CE5F4E>Choose a different cell for the other end."
+    box:
+      step2: "<#E8C96D>First corner set; click the opposite corner. Shift+scroll: depth."
+    arc:
+      step2: "<#E8C96D>Start set; click where the arc ends."
+      step3: "<#E8C96D>Aim to bend the arc, then click to build. Shift+scroll: thickness."
+    arc_surface:
+      step2: "<#E8C96D>Start set; click where the arc ends."
+      step3: "<#E8C96D>Aim to bend the arc, then click."
+      step4: "<#E8C96D>Aim to set the length of the surface, then click to build."
+    title: "Sculpt"
+    body: "Left-click removes and right-click places. Boxes take two clicks, arcs three (both ends, then the height), and arc surfaces four (the arc, then its length), all with the same button. The other button cancels."
+    form_label: "What to draw"
+    thickness: "Box depth or arc thickness (cells)"
   brush:
     title: "Brush"
     radius: "Radius (cells)"
@@ -533,7 +559,7 @@ editor:
     title: "Editor controls"
     line1: "<white>Scroll</white> or <white>1–9</white>: choose a tool. The hotbar shows the tools while you edit."
     line2: "<white>Left click</white>: the tool's main action. <white>Right click</white>: its second action."
-    line3: "<white>Shift + scroll</white>: brush radius, shape thickness, selection size, or rotation."
+    line3: "<white>Shift + scroll</white>: what the Sculpt tool draws, brush radius, shape thickness, selection size, or rotation."
     line4: "<white>F</white>: change resolution. <white>Shift + F</white>: leave the editor."
     line5: "<white>Q</white>: cancel what the tool is doing. <white>Q</white> twice: clear the whole shape. <white>Shift + Q</white>: undo."
     line6: "<white>Middle click</white>: use the material under the cursor."

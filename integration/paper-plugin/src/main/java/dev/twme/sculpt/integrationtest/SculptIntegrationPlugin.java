@@ -95,6 +95,16 @@ public final class SculptIntegrationPlugin extends JavaPlugin {
                 airClick(player);
                 return true;
             }
+            if (args.length == 1 && "draw".equals(args[0])
+                    && sender instanceof Player player) {
+                draw(player);
+                return true;
+            }
+            if (args.length == 8 && "cells".equals(args[0])
+                    && sender instanceof Player player) {
+                cells(player, args);
+                return true;
+            }
             if (args.length == 7 && "scan".equals(args[0])
                     && sender instanceof Player player) {
                 scan(player, args);
@@ -707,6 +717,60 @@ public final class SculptIntegrationPlugin extends JavaPlugin {
             + ";activeMinY=" + (active == 0 ? "-" : activeMinY)
             + ";activeMaxY=" + (active == 0 ? "-" : activeMaxY)
             + ";count=" + count);
+    }
+
+    /** What the sculpt tool is drawing. */
+    private void draw(Player player) throws ReflectiveOperationException {
+        Object session = editorSession(player);
+        Object tool = invokeWithArgs(session, "tool", toolId("SCULPT"));
+        player.sendMessage("SCULPT_TEST draw=ok;form=" + invoke(tool, "form")
+            + ";placed=" + invoke(tool, "placed")
+            + ";thickness=" + invoke(tool, "thickness")
+            + ";grid=" + invoke(session, "grid")
+            + ";target=" + (invoke(session, "target") != null));
+    }
+
+    /** Occupied cells inside a box of blocks: their count and bounds, in cells from its corner. */
+    private void cells(Player player, String[] args) throws ReflectiveOperationException {
+        int grid = Integer.parseInt(args[1]);
+        int[] box = new int[6];
+        for (int index = 0; index < 6; index++) box[index] = Integer.parseInt(args[index + 2]);
+        java.util.Map<List<Integer>, Object> roots = new java.util.HashMap<>();
+        for (Object block : (java.util.Collection<?>) invoke(sculpt(), "getActiveBlocks")) {
+            Location at = (Location) publicField(block, "pos").get(block);
+            if (at.getWorld() == player.getWorld()) {
+                roots.put(List.of(at.getBlockX(), at.getBlockY(), at.getBlockZ()),
+                    publicField(block, "root").get(block));
+            }
+        }
+        int side = 16 / grid;
+        int count = 0;
+        int[] min = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};
+        int[] max = {-1, -1, -1};
+        for (int x = 0; x < (box[3] - box[0] + 1) * grid; x++) {
+            for (int y = 0; y < (box[4] - box[1] + 1) * grid; y++) {
+                for (int z = 0; z < (box[5] - box[2] + 1) * grid; z++) {
+                    int bx = box[0] + x / grid, by = box[1] + y / grid, bz = box[2] + z / grid;
+                    Object root = roots.get(List.of(bx, by, bz));
+                    if (root == null) {
+                        if (player.getWorld().getBlockAt(bx, by, bz).getType().isAir()) continue;
+                    } else {
+                        Object leaf = invokeWithArgs(root, "findLeaf", x % grid * side + side / 2,
+                            y % grid * side + side / 2, z % grid * side + side / 2);
+                        if (leaf == null || (boolean) invoke(leaf, "isRemoved")) continue;
+                    }
+                    count++;
+                    int[] at = {x, y, z};
+                    for (int axis = 0; axis < 3; axis++) {
+                        min[axis] = Math.min(min[axis], at[axis]);
+                        max[axis] = Math.max(max[axis], at[axis]);
+                    }
+                }
+            }
+        }
+        player.sendMessage("SCULPT_TEST cells=" + count
+            + ";min=" + (count == 0 ? "-" : min[0] + "," + min[1] + "," + min[2])
+            + ";max=" + max[0] + "," + max[1] + "," + max[2]);
     }
 
     /** The shape tool's control lines. */

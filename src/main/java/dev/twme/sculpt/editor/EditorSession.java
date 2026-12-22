@@ -112,6 +112,11 @@ public final class EditorSession {
         return target;
     }
 
+    /** Ticks since the player entered the editor. */
+    public long ticks() {
+        return ticks;
+    }
+
     public int grid() {
         return plugin().gridSizeFor(player);
     }
@@ -310,14 +315,16 @@ public final class EditorSession {
      * Rasterize off the main thread, then commit. {@code edits} must not
      * touch the world; it may throw {@link CellVolume.LimitExceededException}
      * or {@link IllegalArgumentException} to reject the operation.
+     *
+     * @return whether the operation started; {@code false} while another one runs
      */
-    public void commitAsync(
+    public boolean commitAsync(
             final String label,
             final Supplier<Map<BlockPos, BlockCellEdit>> edits,
             final int color) {
         if (!service.engine().tryBegin(player)) {
             flash("building.busy");
-            return;
+            return false;
         }
         final World world = player.getWorld();
         CompletableFuture.supplyAsync(edits).whenComplete((result, failure) ->
@@ -334,6 +341,7 @@ public final class EditorSession {
                 }
                 apply(world, label, result, color);
             }));
+        return true;
     }
 
     /** Commit edits that are already computed. */
