@@ -73,7 +73,12 @@ public final class SelectionActions {
      * all six faces, keeping the edit as small as possible.
      */
     static CellVolume cells(final VoxelBox box, final BuildLimits limits) {
-        int side = 16;
+        return cells(box, limits, 16);
+    }
+
+    /** As {@link #cells(VoxelBox, BuildLimits)}, with cells of at most {@code coarsest} voxels. */
+    static CellVolume cells(final VoxelBox box, final BuildLimits limits, final int coarsest) {
+        int side = coarsest;
         while (side > 1 && !(aligned(box, side))) side /= 2;
         final int grid = 16 / side;
         final CellVolume volume = new CellVolume(grid, limits.maxBlocks(), limits.maxCells());

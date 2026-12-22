@@ -232,6 +232,31 @@ public final class ShapeRasterizer {
             thickness, output);
     }
 
+    /** Fill a circular arc. */
+    public static void arc(final Arc arc, final double thickness, final CellVolume output) {
+        final List<Vector3d> cells = arcCells(arc, output.grid());
+        for (int index = 0; index + 1 < cells.size(); index++) {
+            segment(cells.get(index), cells.get(index + 1), thickness, output);
+        }
+    }
+
+    /** Fill the sheet a circular arc sweeps when it is moved by {@code extrusion}. */
+    public static void arcSurface(
+            final Arc arc,
+            final Vector3dc extrusion,
+            final double thickness,
+            final CellVolume output) {
+        final List<Vector3d> near = arcCells(arc, output.grid());
+        final Vector3d offset = new Vector3d(extrusion).mul(output.grid());
+        final List<Vector3d> far = new ArrayList<>(near.size());
+        for (final Vector3d point : near) far.add(new Vector3d(point).add(offset));
+        triangulateNet(List.of(near, far), thickness, output);
+    }
+
+    private static List<Vector3d> arcCells(final Arc arc, final int grid) {
+        return toCellSpace(arc.points(segmentsFor(arc.length() * grid)), grid);
+    }
+
     // =====================================================================
     //  Solids and shells
     // =====================================================================

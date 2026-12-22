@@ -195,6 +195,9 @@ permissions:
   sculpt.editor.sculpt:
     description: Allow the editor's single-cell sculpt tool
     default: true
+  sculpt.editor.draw:
+    description: Allow drawing boxes, arcs, and arc surfaces with the sculpt tool
+    default: op
   sculpt.editor.paint:
     description: Allow the editor's paint tool
     default: true
@@ -221,6 +224,7 @@ permissions:
     default: op
     children:
       sculpt.editor.sculpt: true
+      sculpt.editor.draw: true
       sculpt.editor.paint: true
       sculpt.editor.brush: true
       sculpt.editor.smooth: true

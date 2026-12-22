@@ -125,7 +125,7 @@ fi
 npm install --package-lock-only --prefix "${PROJECT_DIR}/integration/mineflayer" --silent
 npm ci --prefix "${PROJECT_DIR}/integration/mineflayer" --silent
 if ! SCULPT_E2E_PORT="${PORT}" \
-    node "${PROJECT_DIR}/integration/mineflayer/shape-test.mjs"; then
+    node "${PROJECT_DIR}/integration/mineflayer/${SCULPT_E2E_TEST:-shape-test.mjs}"; then
   tail -300 "${SERVER_DIR}/server.log" >&2
   exit 1
 fi

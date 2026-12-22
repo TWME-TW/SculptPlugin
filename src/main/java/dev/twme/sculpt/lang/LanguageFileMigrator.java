@@ -7,7 +7,7 @@ import dev.twme.sculpt.util.YamlMigrationSupport;
 /** Applies versioned language-key migrations and persists newly bundled messages. */
 public final class LanguageFileMigrator {
 
-    public static final int CURRENT_VERSION = 5;
+    public static final int CURRENT_VERSION = 6;
     public static final String VERSION_PATH = "languageVersion";
 
     private LanguageFileMigrator() {}
@@ -77,6 +77,17 @@ public final class LanguageFileMigrator {
             changed |= remove(current, "command.sculpt.usage");
             changed |= remove(current, "command.sculpt.help");
             current.set(VERSION_PATH, 5);
+            changed = true;
+            migrated = true;
+        }
+
+        if (sourceVersion < 6) {
+            // The Sculpt tool also draws boxes and arcs, so the lines that
+            // describe its clicks and Shift + scroll are rewritten.
+            changed |= remove(current, "editor.tool.sculpt.left");
+            changed |= remove(current, "editor.tool.sculpt.right");
+            changed |= remove(current, "editor.help.line3");
+            current.set(VERSION_PATH, 6);
             changed = true;
             migrated = true;
         }

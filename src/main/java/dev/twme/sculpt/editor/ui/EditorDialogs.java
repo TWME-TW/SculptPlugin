@@ -22,6 +22,8 @@ import dev.twme.sculpt.editor.EditorSession;
 import dev.twme.sculpt.editor.ToolId;
 import dev.twme.sculpt.editor.tool.BlueprintTool;
 import dev.twme.sculpt.editor.tool.BrushTool;
+import dev.twme.sculpt.editor.tool.DrawForm;
+import dev.twme.sculpt.editor.tool.SculptTool;
 import dev.twme.sculpt.editor.tool.SelectionActions;
 import dev.twme.sculpt.editor.tool.ShapeTool;
 import dev.twme.sculpt.editor.tool.SmoothTool;
@@ -203,6 +205,26 @@ public final class EditorDialogs {
     // =====================================================================
     //  Tool settings
     // =====================================================================
+
+    public static void sculpt(final EditorSession session, final SculptTool tool) {
+        final Player player = session.player();
+        final List<SingleOptionDialogInput.OptionEntry> forms = new ArrayList<>();
+        for (final DrawForm form : DrawForm.values()) {
+            forms.add(SingleOptionDialogInput.OptionEntry.create(form.id(),
+                text(player, "editor.draw_form." + form.id()), form == tool.form()));
+        }
+        final int maxThickness = session.service().engine().limits().maxThickness();
+        show(player, "editor.draw.title", List.of(body(player, "editor.draw.body")), List.of(
+            DialogInput.singleOption("form", text(player, "editor.draw.form_label"), forms).build(),
+            DialogInput.numberRange("thickness", text(player, "editor.draw.thickness"), 1, Math.max(2, maxThickness))
+                .step(1f).initial((float) tool.thickness()).build()
+        ), List.of(button(player, "editor.dialog.apply", WIDE, view -> {
+            if (!SculptTool.canDraw(session)) return;
+            tool.configure(session, DrawForm.valueOf(view.getText("form").toUpperCase(Locale.ROOT)),
+                Math.round(orDefault(view.getFloat("thickness"), tool.thickness())));
+            session.flash("editor.settings.applied");
+        })), 1);
+    }
 
     public static void brush(final EditorSession session, final BrushTool brush) {
         final Player player = session.player();

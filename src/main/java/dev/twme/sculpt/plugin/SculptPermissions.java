@@ -39,6 +39,8 @@ public final class SculptPermissions {
     public static final String EDITOR_TRANSFORM = EDITOR_PREFIX + "transform";
     public static final String EDITOR_SHAPE = EDITOR_PREFIX + "shape";
     public static final String EDITOR_BLUEPRINT = EDITOR_PREFIX + "blueprint";
+    /** Boxes, arcs, and arc surfaces in the Sculpt tool, which edit many cells at once. */
+    public static final String EDITOR_DRAW = EDITOR_PREFIX + "draw";
     public static final List<String> EDITOR_TOOLS = List.of(
         EDITOR_SCULPT, EDITOR_BRUSH, EDITOR_SMOOTH, EDITOR_PAINT, EDITOR_SELECT,
         EDITOR_TRANSFORM, EDITOR_SHAPE, EDITOR_BLUEPRINT
